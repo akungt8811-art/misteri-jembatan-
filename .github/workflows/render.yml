@@ -1,0 +1,24 @@
+name: Render video
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pasang alat
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-roboto
+          pip install playwright edge-tts gTTS
+          playwright install --with-deps chromium
+      - name: Render semua part
+        run: python render.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-misteri-jembatan
+          path: out/*.mp4
+          
